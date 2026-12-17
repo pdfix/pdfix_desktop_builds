@@ -1,6 +1,117 @@
 # PDFix Desktop changelog
 
 
+## [4.1.0] - 2026-12-17
+
+### Highlights
+
+PDFix Desktop 4.1 makes manual remediation faster. You can change the reading order by dragging, drop page content straight into the Tags pane, and validate against new PDFix WCAG 2.2 profiles. Editing content inside reused graphics is now safe, and many fixes come from our new automated testing on large sets of real-world documents.
+
+- **Edit the reading order directly.** Drag a reading order number onto another tag, or click the blocks in the order you want.
+- **Drag and drop into the Tags pane.** Drag a selection from the page into the Tags pane or the Screen Reader view to add it to a tag or create a new paragraph.
+- **WCAG 2.2 validation profiles.** New PDFix WCAG 2.2 profiles for PDF 1.7 and PDF 2.0, custom validation suites, and a default profile for each PDF version.
+- **Fix with one click.** Run the suggested fix right from the rule description, or from the new Structure errors button.
+- **Safer edits in reused graphics.** Edits inside a Form XObject that is painted several times change only the placement you edit.
+
+### Accessibility and Tagging
+
+**New**
+- Reading order editing in the Tag tool: drag a reading order dot onto another tag. The nearest edge of the target decides whether the tag goes before or after it. While you drag, every block shows its future number, the moved block is highlighted, and a drop bar marks the position. A target where the nesting would be invalid, for example a P directly under a TR, is marked red.
+- **Set Reading Order by Clicking:** click the blocks in order, then press Enter to apply or Esc to cancel. The whole change is one undo step.
+- Drag a rectangle, text, or object selection from the page into the Tags pane or the Screen Reader view. Drop it on a tag to add the content to that tag, between tags to create a new P there, or on empty space to add a P to the end of the document.
+- The Destinations pane is a flat list of tags in document order, filtered by a regular expression (headings by default). The filter menu offers All Headings, Clear All, and a checkbox for each tag type.
+- Find Destination in the Associations tab of a tag jumps to the tag that a Ref points to.
+- Collapsible tag groups can be set from the Screen Reader view menu. Settings → Tags has a single Tag groups box.
+- View Options are reorganized: the Tag tool always shows tags, and you can choose to show tags in other tools, show page objects, and set the tag opacity.
+- Quick access tags in the Accessibility panel can be reordered by dragging or with Move Up and Move Down.
+
+**Changed**
+- Screen Reader View is now in the Tags menu.
+- Move after this Tag has been removed. Drag the reading order dot instead.
+
+**Fixed**
+- Edits in the Content pane and actions on a selection inside a shared Form XObject change only the edited placement.
+- Retagging content removes its original tag.
+- Find Tag from Selection finds the right tag for each content stream.
+- Selections in the Tags pane keep their order, and each object is processed once.
+- Create Link to Destination nests the link inside the selected tag.
+- Retagging a table with an empty column gives that column a minimal width.
+- The Reading order groups setting is now saved.
+
+### Validation
+
+**New**
+- New built-in profiles PDFix WCAG 2.2 (PDF 1.7) and PDFix WCAG 2.2 (PDF 2.0). They run the WCAG machine-checkable rules and add fixes for contrast, link descriptions, and Figure bounding boxes.
+- The PDFix validation of the tag tree is offered as a validation profile and runs in the background when you open a document. If it fails, a red Structure errors button in the toolbar runs Fix Structure.
+- The Validation Profiles dialog can duplicate, rename, delete, import, and export your own suites, and has a Profile column and search.
+- Settings has a separate default profile for PDF 1.7 and for PDF 2.0.
+- Rule descriptions include guidance for PDF/UA-2, WCAG, and PDFix rules. A Guidance fix link runs the suggested fix directly.
+- The validation score tooltip in the status bar is clearer, and an icon in the Validation panel shows a successful validation.
+
+**Changed**
+- Rules about the parent tree and duplicate MCIDs now suggest Fix Structure.
+- Validation selection in App View works the same way as in Document View.
+
+**Fixed**
+- Document View profiles refresh after you edit profiles.
+- Default profiles are read again after the profiles finish loading.
+- Validation highlights stay on visible pages and are repainted after the first open.
+- The Validation column in the Files list refreshes when you clear results.
+
+### Actions
+
+**New**
+- **Set Custom Metadata:** write your own XMP metadata properties.
+- **Set Expansion Text** and **Set Tag Title** are available, also on a Tags pane selection.
+- The Tags and Annotations panes offer the selection actions that were missing, such as flattening Form XObjects, splitting content, role mapping, private-use character fixes, and annotation fixes.
+- Basic actions can be hidden from menus and restored with Enable.
+- Parameter descriptions are shown as tooltips on every action parameter.
+
+**Changed**
+- Fix Tag Tree is renamed to Fix Structure.
+- After an upgrade, Fix Parent Tree and Fix ID Tree are hidden from menus. Fix Structure covers both, and you can restore them with Enable.
+- JPEG export settings are the same in all PDF conversions.
+
+**Removed**
+- Update Form XObjects and Clone Tag XObjects have been removed. Edits inside a reused graphic are now isolated automatically.
+
+**Fixed**
+- PDF to HTML from Document View uses the Template pane settings.
+- Editing the Fill/Stroke Color row in the Template pane updates Red, Green, and Blue.
+- The unknown parameters dialog appears only for custom actions.
+- Save is disabled after an action that saves with Save As and replaces the document.
+
+### Workspace and User Interface
+
+**New**
+- Prev and Next page work like in Acrobat: they do not jump when the target page is already visible, and outside Fit Page a page opens at its top.
+- The Update button on the ribbon is easier to find and starts the in-app update.
+- Batches start with documents open in the active tab first.
+
+**Fixed**
+- A crash when undoing changes in the Action pane.
+- A crash when closing a document with a Selector editor open.
+- After Save, Undo, and Redo, closing the document no longer asks about unsaved changes.
+- Panes no longer stop reacting to clicks after a theme change or a modal dialog.
+- A late rubber-band selection after releasing the mouse is ignored.
+- Popup menus and checkboxes are readable on dark Windows themes and in the High Contrast themes.
+- Cmd+W closes a standalone HTML window and works on Intel Macs.
+- The security settings dialog shows whether metadata is encrypted.
+- Large file lists load after the window first appears, and the preview is no longer slowed down by security checks.
+- The Ollama installer download in the Helper shows a progress bar.
+
+### Performance
+
+- Faster loading of the Tags pane and the Screen Reader view layout.
+- Faster document open, startup, and large file lists.
+- Faster preflight of the whole document.
+- Hidden panes are reloaded only when you show them.
+
+### General
+
+- Updated translations.
+- Built on [PDFix SDK 10.1.0](https://github.com/pdfix/pdfix_sdk_builds/blob/main/changelog.md#1010---2026-12-17).
+
 ## [4.0.1] - 2026-11-25
 
 ### Highlights
